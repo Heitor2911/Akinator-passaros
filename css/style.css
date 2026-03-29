@@ -1,40 +1,60 @@
-body {
-  font-family: sans-serif;
-  display: flex;
-  justify-content: center;
-  padding: 50px;
-  background: #f0f2f5;
+body { 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background: #e9ecef; 
+}
+
+.game-container { 
+    background: white; 
+    padding: 40px; 
+    border-radius: 15px; 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+    width: 700px; /* Tela maior */
+    text-align: center; 
 }
 
 .guia-img {
-    max-width: 100%; /* Ajusta ao tamanho do container */
+    max-width: 100%;
     height: auto;
-    border-radius: 5px;
-    margin-bottom: 20px;
+    border-radius: 8px;
+    margin-bottom: 25px;
     border: 1px solid #ddd;
 }
 
+#question-text {
+    font-size: 1.4rem;
+    color: #333;
+    margin-bottom: 25px;
+}
 
-.game-container {
-  background: white;
-  padding: 20px;
-  border-radius: 8px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-  width: 400px;
-  text-align: center;
+button { 
+    margin: 10px; 
+    padding: 15px 30px; 
+    cursor: pointer; 
+    border: none; 
+    background: #007bff; 
+    color: white; 
+    border-radius: 8px;
+    font-size: 1.1rem;
+    transition: background 0.2s;
 }
-button {
-  margin: 10px;
-  padding: 10px 20px;
-  cursor: pointer;
-  border: none;
-  background: #007bff;
-  color: white;
-  border-radius: 4px;
+
+button:hover { background: #0056b3; }
+
+.btn-reset { background: #6c757d; }
+
+input[type="text"] {
+    padding: 12px;
+    font-size: 1.1rem;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    width: 150px;
+    margin-bottom: 15px;
+    text-align: center;
 }
-button:hover {
-  background: #0056b3;
-}
-.hidden {
-  display: none;
-}
+
+.hidden { display: none; }

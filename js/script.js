@@ -6,7 +6,6 @@ const questions = {
             { text: "Não", nextStep: "bicoLongo" }
         ]
     },
-    // Ramo do Sim (1)
     bicoCurto: {
         text: "Tem preto?",
         options: [
@@ -17,8 +16,8 @@ const questions = {
     temPretoCurto: {
         text: "Tem pelo (penas) branco?",
         options: [
-            { text: "Não", result: "Pássaro E" },
-            { text: "Sim", nextStep: "temTopete" }
+            { text: "Sim", nextStep: "temTopete" }, 
+            { text: "Não", result: "Pássaro E" }
         ]
     },
     temTopete: {
@@ -35,7 +34,6 @@ const questions = {
             { text: "Não", result: "Pássaro F" }
         ]
     },
-    // Ramo do Não (1.2)
     bicoLongo: {
         text: "Ele possui o bico reto?",
         options: [
@@ -71,7 +69,6 @@ const questions = {
             { text: "Não", result: "Pássaro A" }
         ]
     },
-    // Ramo 1.3
     bicoNaoReto: {
         text: "Tem branco?",
         options: [
@@ -113,8 +110,13 @@ let currentStep = "start";
 
 function renderStep() {
     const step = questions[currentStep];
-    const questionText = document.getElementById("question-text");
     const optionsDiv = document.getElementById("options");
+    const questionText = document.getElementById("question-text");
+
+    if (!step) {
+        showInputForm();
+        return;
+    }
 
     questionText.innerText = step.text;
     optionsDiv.innerHTML = "";
@@ -134,18 +136,46 @@ function renderStep() {
     });
 }
 
+function showInputForm() {
+    document.getElementById("question-container").classList.add("hidden");
+    document.getElementById("input-container").classList.remove("hidden");
+}
+
+function saveManualBird() {
+    const val = document.getElementById("bird-input").value.trim();
+    if(val) showResult("Pássaro " + val.toUpperCase());
+}
+
 function showResult(bird) {
     document.getElementById("question-container").classList.add("hidden");
+    document.getElementById("input-container").classList.add("hidden");
     document.getElementById("result-container").classList.remove("hidden");
+    document.getElementById("confirmation-section").classList.remove("hidden");
+    document.getElementById("feedback-section").classList.add("hidden");
     document.getElementById("bird-name").innerText = bird;
+}
+
+function finalFeedback(isCorrect) {
+    const feedbackText = document.getElementById("feedback-text");
+    document.getElementById("confirmation-section").classList.add("hidden");
+    document.getElementById("feedback-section").classList.remove("hidden");
+
+    if (isCorrect) {
+        feedbackText.innerText = "Eu já sabia!";
+        feedbackText.style.color = "#28a745";
+    } else {
+        feedbackText.innerText = "Que pena!";
+        feedbackText.style.color = "#dc3545";
+    }
 }
 
 function resetGame() {
     currentStep = "start";
+    document.getElementById("bird-input").value = "";
     document.getElementById("question-container").classList.remove("hidden");
     document.getElementById("result-container").classList.add("hidden");
+    document.getElementById("input-container").classList.add("hidden");
     renderStep();
 }
 
-// Inicia o jogo
-renderStep();
+document.addEventListener("DOMContentLoaded", renderStep);

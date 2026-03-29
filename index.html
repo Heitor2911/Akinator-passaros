@@ -2,26 +2,42 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Akinator de Pássaros</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
     <div class="game-container">
-        <h1>Adivinhador de Pássaros</h1>
-        
-        <img src="passaros.png" alt="Guia de Pássaros" class="guia-img">
-        
-        <div id="question-container">
-            <p id="question-text">Carregando...</p>
-            <div id="options">
-                </div>
+    <h1>Adivinhador de Pássaros</h1>
+    <img src="passaros.png" alt="Guia de Pássaros" class="guia-img">
+
+    <div id="question-container">
+        <p id="question-text">Carregando...</p>
+        <div id="options"></div>
+    </div>
+
+    <div id="input-container" class="hidden">
+        <p>Não consegui identificar. Qual é o identificador?</p>
+        <input type="text" id="bird-input" placeholder="Ex: Z">
+        <br>
+        <button onclick="saveManualBird()">Confirmar</button>
+    </div>
+
+    <div id="result-container" class="hidden">
+        <div id="confirmation-section">
+            <p>O pássaro é: <strong id="bird-name"></strong></p>
+            <p>Esse era o seu pássaro?</p>
+            <button onclick="finalFeedback(true)">Sim</button>
+            <button onclick="finalFeedback(false)">Não</button>
         </div>
-        <div id="result-container" class="hidden">
-            <h2>O pássaro é: <span id="bird-name"></span></h2>
-            <button onclick="resetGame()">Jogar Novamente</button>
+        
+        <div id="feedback-section" class="hidden">
+            <h2 id="feedback-text"></h2>
+            <button onclick="resetGame()" class="btn-reset">Jogar Novamente</button>
         </div>
     </div>
+</div>
 
     <script src="js/script.js"></script>
 </body>
