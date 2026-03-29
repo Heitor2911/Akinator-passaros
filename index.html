@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Akinator de Pássaros</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="game-container">
+        <h1>Adivinhador de Pássaros</h1>
+        
+        <img src="passaros.png" alt="Guia de Pássaros" class="guia-img">
+        
+        <div id="question-container">
+            <p id="question-text">Carregando...</p>
+            <div id="options">
+                </div>
+        </div>
+        <div id="result-container" class="hidden">
+            <h2>O pássaro é: <span id="bird-name"></span></h2>
+            <button onclick="resetGame()">Jogar Novamente</button>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
