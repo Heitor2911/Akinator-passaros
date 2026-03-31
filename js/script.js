@@ -87,7 +87,7 @@ const questions = {
         text: "É rosa?",
         options: [
             { text: "Sim", result: "Pássaro H" },
-            { text: "Não", result: "Pássaro A" }
+            { text: "Não", result: "Pássaro G" }
         ]
     },
     semBranco: {
